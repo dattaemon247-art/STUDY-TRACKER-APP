@@ -1,0 +1,52 @@
+from fastapi import FastAPI
+from sqlalchemy import text
+
+from app.db.session import engine
+
+from app.users.router import user_route as user_route
+
+from app.db.base import Base
+from app.db.session import engine
+
+from fastapi.security import OAuth2AuthorizationCodeBearer, OAuth2PasswordBearer
+
+Base.metadata.create_all(engine)
+
+
+app = FastAPI(
+    title="Student Study Tracker API",
+    description="Backend API for tracking student study activities",
+    version="1.0.0"
+)
+
+
+@app.get("/")
+def home():
+
+    return {
+        "message": "Welcome to Student Study Tracker API"
+    }
+
+
+@app.get("/health/db")
+def check_database():
+
+    try:
+
+        with engine.connect() as connection:
+
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "connected",
+            "database": "study_tracker"
+        }
+
+    except Exception as e:
+
+        return {
+            "status": "error",
+            "detail": str(e)
+        }
+
+app.include_router(user_route)
