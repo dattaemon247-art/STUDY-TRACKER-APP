@@ -15,4 +15,10 @@ class User(Base):
     hashed_password = Column(String(100), nullable=False)
     is_active = Column(Boolean, default= True)
 
+
+    subjects = relationship("Subject", back_populates= 'users')
+
+
+
+
     

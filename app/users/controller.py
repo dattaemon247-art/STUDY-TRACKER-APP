@@ -1,13 +1,13 @@
 from sqlalchemy.orm import session
 from app.users.dtos import UserSchema, LoginSchema
 from app.users.models import User
-from fastapi import HTTPException,status, Request
+from fastapi import HTTPException,status, Request, Depends
 from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
 import jwt
 from app.core.config import settings
 from datetime import datetime, timedelta
-
+from app.db.session import get_db
 
 
 password_hash = PasswordHash.recommended()
@@ -23,7 +23,7 @@ def verify_password(plain_password, hashed_password):
 
 
 
-def register(body : UserSchema, db : session):
+def register(body : UserSchema, db : session = Depends(get_db)):
     is_user = db.query(User).filter(User.username == body.username).first()
 
     if is_user:

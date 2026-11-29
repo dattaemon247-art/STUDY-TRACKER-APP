@@ -4,6 +4,7 @@ from sqlalchemy import text
 from app.db.session import engine
 
 from app.users.router import user_route as user_route
+from app.subjects.router import subject_route as subject_route
 
 from app.db.base import Base
 from app.db.session import engine
@@ -50,3 +51,4 @@ def check_database():
         }
 
 app.include_router(user_route)
+app.include_router(subject_route)
