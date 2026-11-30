@@ -1,4 +1,4 @@
-from app.subjects.dtos import SubjectCreateSchema, SubjectResponseSchema
+from app.subjects.dtos import SubjectCreateSchema, SubjectResponseSchema, SubjectUpdateSchema
 from app.subjects.models import Subject
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
@@ -48,4 +48,56 @@ def get_sub_by_id(subject_id : int, db : Session,  current_user : User):
         )
 
     return subject
+
+
+def updateSubject(subject_id : int, body : SubjectUpdateSchema, db : Session, current_user : User):
+    subject = db.query(Subject).filter(Subject.id == subject_id, Subject.user_id == current_user.id ).first()
+
+    if not subject:
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Subject Not Found.")
+
+    subject.name = body.name
+    subject.description = body.description
+    subject.color = body.color
+
     
+    db.commit()
+    db.refresh(subject)
+
+    return subject
+
+
+
+def patch_update(subject_id : int, body : SubjectUpdateSchema, db : Session, current_user : User):
+    subject = db.query(Subject).filter(Subject.id == subject_id , Subject.user_id == current_user.id).first()
+
+    if not subject : 
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Subject Not Found")
+
+    update_data = body.model_dump(exclude_unset= True)
+
+    if not update_data :
+        raise HTTPException(status_code= status.HTTP_400_BAD_REQUEST, detail= " No fields to Updated.")
+
+    for key , value in update_data.items():
+        setattr(subject, key, value)
+
+    db.commit()
+    db.refresh(subject)
+
+    return subject
+
+
+
+def delete(subject_id : int, db : Session, current_user : User):
+    subject = db.query(Subject).filter(subject_id == Subject.id, Subject.user_id == current_user.id).first()
+
+    if not subject:
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Subject not found.")
+
+    db.delete(subject)
+    db.commit()
+
+    return {
+        "message" : "Subject Deleted Successfully."
+    }

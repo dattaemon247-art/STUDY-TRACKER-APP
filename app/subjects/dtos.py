@@ -17,3 +17,8 @@ class SubjectResponseSchema(BaseModel):
 
     model_config = ConfigDict(from_attributes= True)
 
+
+class SubjectUpdateSchema(BaseModel):
+    name : str  | None = None
+    description : str | None = None
+    color : str | None = None
