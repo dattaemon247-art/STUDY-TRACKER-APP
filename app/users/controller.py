@@ -1,4 +1,4 @@
-from sqlalchemy.orm import session
+from sqlalchemy.orm import Session
 from app.users.dtos import UserSchema, LoginSchema
 from app.users.models import User
 from fastapi import HTTPException,status, Request, Depends
@@ -6,7 +6,7 @@ from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
 import jwt
 from app.core.config import settings
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from app.db.session import get_db
 
 
@@ -23,7 +23,7 @@ def verify_password(plain_password, hashed_password):
 
 
 
-def register(body : UserSchema, db : session = Depends(get_db)):
+def register(body : UserSchema, db : Session = Depends(get_db)):
     is_user = db.query(User).filter(User.username == body.username).first()
 
     if is_user:
@@ -49,26 +49,27 @@ def register(body : UserSchema, db : session = Depends(get_db)):
 
     return new_user
 
-def login(body : LoginSchema, db : session):
-    is_user = db.query(User).filter(User.username == body.username).first()
+def login(username : str, password : str, db : Session):
+    is_user = db.query(User).filter(User.username == username).first()
 
     if not is_user: 
         raise HTTPException(status_code= status.HTTP_401_UNAUTHORIZED, detail= "Username  Not Found")
 
-    if not verify_password(body.password, is_user.hashed_password):
+    if not verify_password(password, is_user.hashed_password):
         raise HTTPException(status_code= status.HTTP_401_UNAUTHORIZED, detail= " Wrong Password")
 
-    exp_time = datetime.now() + timedelta(minutes= settings.EXP_TIME)
+    exp_time = datetime.now(timezone.utc) + timedelta(minutes= settings.EXP_TIME)
 
     token = jwt.encode({'_id' : is_user.id, 'exp' : exp_time.timestamp()}, settings.SECRET_KEY, settings.ALGORITHM)
 
-    print(token)
+    
     return {
-        'token' : token
+        'access_token' : token,
+        'token_type' : 'bearer'
     }
 
 
-def is_auth(request : Request, db : session):
+def is_auth(request : Request, db : Session):
     try:
         token = request.headers.get('authorization')
         
