@@ -18,6 +18,8 @@ class User(Base):
 
     subjects = relationship("Subject", back_populates= 'users')
 
+    goals = relationship('Goal', back_populates= 'users')
+
 
 
 

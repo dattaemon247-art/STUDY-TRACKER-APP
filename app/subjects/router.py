@@ -6,7 +6,7 @@ from app.subjects import controller
 from app.users.helpers import is_auth
 from app.users.models import User
 
-subject_route = APIRouter(prefix='/subject')
+subject_route = APIRouter(prefix='/subject', tags=['Subjects'])
 
 @subject_route.post('/create', response_model=SubjectResponseSchema, status_code= status.HTTP_201_CREATED)
 def subjectCreate(body : SubjectCreateSchema, db : Session = Depends(get_db), current_user = Depends(is_auth)):

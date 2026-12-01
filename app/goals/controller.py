@@ -1,0 +1,29 @@
+from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
+from app.goals.dtos import GoalCreateSchema, GoalResponseSchema,GoalUpdateSchema
+from app.subjects.models import Subject
+from app.users.models import User
+from app.goals.models import Goal
+
+
+
+
+def goalCreate(body : GoalCreateSchema,db : Session, current_user : User):
+    subject = db.query(Subject).filter(Subject.id == body.subject_id, Subject.user_id == current_user.id).first()
+
+    if not subject :
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Subject Not Found.")
+
+    new_goal = Goal(
+        title = body.title,
+        description = body.description,
+        target_date = body.target_date,
+        subject_id = subject.id,
+        user_id = current_user.id
+    )
+
+    db.add(new_goal)
+    db.commit()
+    db.refresh(new_goal)
+
+    return new_goal

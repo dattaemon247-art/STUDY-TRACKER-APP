@@ -28,3 +28,8 @@ class Subject(Base):
 
     users = relationship('User', back_populates= 'subjects')
 
+
+    goals = relationship('Goal', back_populates= 'subjects')
+
+
+

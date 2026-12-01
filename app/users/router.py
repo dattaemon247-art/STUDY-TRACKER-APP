@@ -8,7 +8,7 @@ from app.users.helpers import is_auth
 from app.users.models import User
 
 
-user_route = APIRouter(prefix='/user')
+user_route = APIRouter(prefix='/user', tags= ['User'])
 @user_route.post('/register',response_model=UserResponseSchema, status_code= status.HTTP_201_CREATED)
 def register(body : UserSchema, db : Session = Depends(get_db)):
     return controller.register(body, db)
