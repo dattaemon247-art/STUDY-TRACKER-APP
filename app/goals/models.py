@@ -33,3 +33,5 @@ class Goal(Base):
     subjects = relationship('Subject', back_populates= 'goals')
 
     users = relationship('User', back_populates= 'goals')
+
+    tasks = relationship('Task', back_populates= 'goals', cascade= 'all, delete')

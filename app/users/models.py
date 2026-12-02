@@ -20,6 +20,8 @@ class User(Base):
 
     goals = relationship('Goal', back_populates= 'users')
 
+    tasks = relationship('Task', back_populates= 'users')
+
 
 
 
