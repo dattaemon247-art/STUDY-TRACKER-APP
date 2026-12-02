@@ -27,3 +27,26 @@ def goalCreate(body : GoalCreateSchema,db : Session, current_user : User):
     db.refresh(new_goal)
 
     return new_goal
+
+
+def get_all_goal( db : Session, current_user : User):
+    goals = db.query(Goal).filter(
+         Goal.user_id == current_user.id
+    ).all()
+
+    return goals
+
+
+def get_goal_by_id( goal_id : int, db : Session, current_user : User):
+    goal = db.query(Goal).filter(
+        Goal.id == goal_id, 
+        Goal.user_id == current_user.id
+    ).first()
+
+    if not goal : 
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Goal Not Found.")
+
+    return goal
+
+
+

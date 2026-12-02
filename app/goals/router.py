@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.goals import controller
 from app.goals.dtos import GoalCreateSchema,GoalUpdateSchema,GoalResponseSchema
 from app.users.models import User
+from app.subjects.models import Subject
 
 
 goal_route = APIRouter(prefix='/goal',tags=['Goals'])
@@ -15,5 +16,13 @@ def create_goal(body : GoalCreateSchema, db : Session = Depends(get_db), current
     return controller.goalCreate(body,db,current_user)
 
 
+@goal_route.get('/',response_model= list[GoalResponseSchema], status_code= status.HTTP_200_OK)
+def get_all_goal(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+    return controller.get_all_goal(db,current_user)
+
+
+@goal_route.get('/{goal_id}',response_model= GoalResponseSchema, status_code= status.HTTP_200_OK)
+def get_goal_by_id(goal_id : int, db : Session = Depends(get_db),  current_user : User = Depends(is_auth)):
+    return controller.get_goal_by_id(goal_id, db, current_user)
 
 
