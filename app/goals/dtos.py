@@ -10,10 +10,10 @@ class GoalCreateSchema(BaseModel):
 
 
 class GoalUpdateSchema(BaseModel):
-    title: str
+    title: str | None = None
     description: str | None = None
-    target_date: date
-    subject_id: int
+    target_date: date | None = None
+    subject_id: int | None = None
 
 
 class GoalResponseSchema(BaseModel):

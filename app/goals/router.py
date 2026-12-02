@@ -26,3 +26,6 @@ def get_goal_by_id(goal_id : int, db : Session = Depends(get_db),  current_user 
     return controller.get_goal_by_id(goal_id, db, current_user)
 
 
+@goal_route.patch('/{goal_id}', response_model= GoalResponseSchema,status_code= status.HTTP_201_CREATED)
+def goal_update(goal_id : int, body : GoalUpdateSchema ,db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+    return controller.update_goal(goal_id, body, db, current_user)

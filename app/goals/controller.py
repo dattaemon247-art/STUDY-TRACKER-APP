@@ -49,4 +49,32 @@ def get_goal_by_id( goal_id : int, db : Session, current_user : User):
     return goal
 
 
+def update_goal(goal_id : int,body : GoalUpdateSchema, db : Session, current_user : User):
+    goal = db.query(Goal).filter(
+        goal_id == Goal.id,
+        Goal.user_id == current_user.id).first()
 
+    if not goal:
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Subject Not Found")
+
+
+    update_data = body.model_dump(exclude_unset= True)
+
+    if 'subject_id' in update_data:
+        subject = db.query(Subject).filter(
+            Subject.id == update_data['subject_id'],
+            Subject.user_id == current_user.id
+        ).first()
+
+        if not subject : 
+            raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= " Subject Not Found")
+
+    
+
+    for field , value in update_data.items():
+        setattr(goal, field,value)
+    
+    db.commit()
+    db.refresh(goal)
+
+    return goal
