@@ -78,3 +78,19 @@ def update_goal(goal_id : int,body : GoalUpdateSchema, db : Session, current_use
     db.refresh(goal)
 
     return goal
+
+
+def delete_goal(goal_id : int, db : Session, current_user : User):
+    goal = db.query(Goal).filter(
+        goal_id == Goal.id, 
+        Goal.user_id == current_user.id
+    ).first()
+
+    if not goal:
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Goal Not Found.")
+
+    db.delete(goal)
+    db.commit()
+
+    return "Goal Deleted Successfully."
+    
