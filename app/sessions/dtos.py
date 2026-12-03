@@ -23,3 +23,12 @@ class StudySessionResponseSchema(BaseModel):
     user_id: int
 
     model_config = {"from_attributes": True}
+
+
+class SessionUpdateSchema(BaseModel):
+    start_time : datetime | None = None
+    end_time : datetime | None  = None
+    duration_minutes : int | None = None
+    note : str | None = None
+    subject_id :int | None = None
+    task_id : int | None = None
