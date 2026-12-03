@@ -34,3 +34,5 @@ class Task(Base):
     goals = relationship('Goal', back_populates= 'tasks')
 
     users = relationship('User', back_populates= 'tasks')
+
+    sessions = relationship('StudySession', back_populates= 'tasks')

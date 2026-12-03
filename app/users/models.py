@@ -22,6 +22,7 @@ class User(Base):
 
     tasks = relationship('Task', back_populates= 'users')
 
+    sessions = relationship('StudySession', back_populates= 'users')
 
 
 

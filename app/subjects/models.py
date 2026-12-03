@@ -31,5 +31,5 @@ class Subject(Base):
 
     goals = relationship('Goal', back_populates= 'subjects')
 
-
+    sessions = relationship('StudySession', back_populates= 'subjects')
 
