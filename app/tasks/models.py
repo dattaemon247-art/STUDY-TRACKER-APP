@@ -36,3 +36,5 @@ class Task(Base):
     users = relationship('User', back_populates= 'tasks')
 
     sessions = relationship('StudySession', back_populates= 'tasks')
+
+    reminders = relationship('Reminder', back_populates='task')

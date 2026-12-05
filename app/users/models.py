@@ -24,6 +24,8 @@ class User(Base):
 
     sessions = relationship('StudySession', back_populates= 'users')
 
+    reminders = relationship('Reminder', back_populates='user')
+
 
 
     

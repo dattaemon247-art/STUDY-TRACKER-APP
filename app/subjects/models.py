@@ -33,3 +33,5 @@ class Subject(Base):
 
     sessions = relationship('StudySession', back_populates= 'subjects')
 
+    
+

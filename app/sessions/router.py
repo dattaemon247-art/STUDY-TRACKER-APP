@@ -31,3 +31,4 @@ def update_session(session_id : int, body : SessionUpdateSchema,db : Session = D
 @session_route.delete('/{session_id}',status_code= status.HTTP_200_OK)
 def delete_session(session_id : int, db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
     return controller.deleteSession(session_id, db, current_user)
+
