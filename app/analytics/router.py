@@ -23,3 +23,8 @@ def get_study_time_by_sub(db : Session = Depends(get_db), current_user : User = 
 @analytics_route.get('/get_completed_task',status_code= status.HTTP_200_OK)
 def get_completed_task(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
         return controller.get_completed_task(db,current_user)
+
+
+@analytics_route.get('/get_completion_rate',status_code= status.HTTP_200_OK)
+def get_completion_rate(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+        return controller.get_completed_task_rate(db,current_user)

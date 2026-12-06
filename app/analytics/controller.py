@@ -47,6 +47,27 @@ def get_completed_task(db : Session, current_user : User):
     return get_task
 
 
+def get_completed_task_rate(db : Session, current_user : User):
+
+    total_task = db.query(func.count(Task.id)).filter(
+        Task.user_id == current_user.id
+    ).scalar()
+
+    if total_task == 0:
+        return "You have no completed Task."
+
+    completed_task = db.query(func.count(Task.id)).filter(
+        Task.user_id == current_user.id,
+        Task.completion_status == True
+    ).scalar()
+
+
+
+    rate = (completed_task/total_task) * 100
+
+    return round(rate,2)
+    
+
 
     
 
