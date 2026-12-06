@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from app.users.models import User
 from app.sessions.models import StudySession
 from sqlalchemy import func
+from app.tasks.models import Task
 
 
 
@@ -34,7 +35,16 @@ def get_study_time_by_subject(db : Session, current_user : User):
         }
         for subject_id, total_minutes in total_time
     ]
-                 
+
+
+
+def get_completed_task(db : Session, current_user : User):
+    get_task = db.query(func.count(Task.id)).filter(
+        Task.user_id == current_user.id,
+        Task.completion_status == True
+    ).scalar()
+
+    return get_task
 
 
 
