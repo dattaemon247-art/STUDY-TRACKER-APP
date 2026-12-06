@@ -11,4 +11,9 @@ analytics_route = APIRouter(prefix='/analytics', tags= ["Analytics"])
 @analytics_route.get("/total_study_time",status_code= status.HTTP_200_OK)
 def get_study_time(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
                    return controller.get_total_study_time(db,current_user)
-                   
+
+
+
+@analytics_route.get('/get_study_time_by_subject', status_code= status.HTTP_200_OK)
+def get_study_time_by_sub(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+        return controller.get_study_time_by_subject(db,current_user)
