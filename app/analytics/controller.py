@@ -66,6 +66,14 @@ def get_completed_task_rate(db : Session, current_user : User):
     rate = (completed_task/total_task) * 100
 
     return round(rate,2)
+
+
+def get_study_session_count(db : Session, current_user : User):
+    study_session = db.query(func.count(StudySession.id)).filter(
+        StudySession.user_id == current_user.id
+    ).scalar()
+
+    return study_session
     
 
 
