@@ -1,0 +1,14 @@
+from fastapi import APIRouter, HTTPException, status, Depends
+from app.db.session import get_db
+from app.users.models import User
+from app.sessions.models import StudySession
+from app.analytics import controller
+from sqlalchemy.orm import Session
+from app.users.helpers import is_auth
+
+
+analytics_route = APIRouter(prefix='/analytics', tags= ["Analytics"])
+@analytics_route.get("/total_study_time",status_code= status.HTTP_200_OK)
+def get_study_time(db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+                   return controller.get_total_study_time(db,current_user)
+                   

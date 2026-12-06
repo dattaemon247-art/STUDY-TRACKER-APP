@@ -9,6 +9,7 @@ from app.goals.router import goal_route as goal_route
 from app.tasks.router import task_route as task_route
 from app.sessions.router import session_route as session_route
 from app.reminders.router import reminder_route as reminder_route
+from app.analytics.router import analytics_route as analytics_route
 
 from app.db.base import Base
 from app.db.session import engine
@@ -60,3 +61,4 @@ app.include_router(goal_route)
 app.include_router(task_route)
 app.include_router(session_route)
 app.include_router(reminder_route)
+app.include_router(analytics_route)
