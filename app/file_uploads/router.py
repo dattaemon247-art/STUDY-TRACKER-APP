@@ -1,13 +1,14 @@
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, File, UploadFile, HTTPException
+from fastapi import APIRouter, Depends, File, UploadFile, HTTPException,status
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.file_uploads.models import UploadedFile
 from app.users.models import User
 from app.users.helpers import is_auth
+from fastapi.responses import FileResponse
 
 file_upload_route = APIRouter(
     prefix="/files",
@@ -75,3 +76,24 @@ def get_my_notes(
         }
         for note in notes
     ]
+
+
+
+@file_upload_route.get("/{file_id}/view")
+def view_note(file_id : int, db : Session = Depends(get_db), current_user : User = Depends(is_auth)):
+    note = db.query(UploadedFile).filter(UploadedFile.id == file_id, UploadedFile.user_id == current_user.id).first()
+
+    if not note :
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "Note not found.")
+
+    file_path = UPLOAD_DIR/ note.saved_filename
+
+    if not file_path.is_file():
+        raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= "File missing from storage.")
+
+    return FileResponse(
+        path=file_path,
+        media_type=note.content_type,
+        filename=note.original_filename,
+        content_disposition_type="inline",
+    )
